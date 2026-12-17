@@ -16,17 +16,23 @@
       
       
       
-      <meta name="docfx:docurl" content="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/new/v5.1.1127.0/apiSpec/new?filename=BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2.md&amp;value=---%0Auid%3A%20BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository%602%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="docfx:docurl" content="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/new/v5.1.1217.0/apiSpec/new?filename=BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2.md&amp;value=---%0Auid%3A%20BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository%602%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2" class="text-break">
-Interface IReadIdentityRepository&lt;TEntity, TKey&gt;  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1127.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IReadIdentityRepository.cs/#L21"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">Interface IReadIdentityRepository&lt;TEntity, TKey&gt;</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1217.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IReadIdentityRepository.cs/#L21"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -170,11 +177,11 @@ Interface IReadIdentityRepository&lt;TEntity, TKey&gt;  <a class="header-action 
 </h2>
 
 
-  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetById_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetById*"></a>
+  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetById_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetById*" data-overload></a>
 
   <h3 id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetById__1_BB84_EntityFrameworkCore_Repositories_Abstractions_Query__0__" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetById(`1,BB84.EntityFrameworkCore.Repositories.Abstractions.Query{`0})">
-  GetById(TKey, Query&lt;TEntity&gt;?)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1127.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IReadIdentityRepository.cs/#L36"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">GetById(TKey, Query&lt;TEntity&gt;?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1217.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IReadIdentityRepository.cs/#L36"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Returns the entity with the specified <code class="paramref">id</code>, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>
@@ -217,11 +224,67 @@ already filters by still applies.</p>
 
 
 
-  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetByIdAsync_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetByIdAsync*"></a>
+  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetById_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetById*" data-overload></a>
+
+  <h3 id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetById__1__1_System_Linq_Expressions_Expression_System_Func__0___0___BB84_EntityFrameworkCore_Repositories_Abstractions_Query__0__" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetById``1(`1,System.Linq.Expressions.Expression{System.Func{`0,``0}},BB84.EntityFrameworkCore.Repositories.Abstractions.Query{`0})">
+    <span dir="auto">GetById&lt;TResult&gt;(TKey, Expression&lt;Func&lt;TEntity, TResult&gt;&gt;, Query&lt;TEntity&gt;?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1217.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IReadIdentityRepository.cs/#L43"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the entity with the specified <code class="paramref">id</code>, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>
+when no such entity exists.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">TResult? GetById&lt;TResult&gt;(TKey id, Expression&lt;Func&lt;TEntity, TResult&gt;&gt; selector, Query&lt;TEntity&gt;? query = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <span class="xref">TKey</span></dt>
+    <dd><p>The primary key of the <code class="typeparamref">TEntity</code>.</p>
+</dd>
+    <dt><code>selector</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.linq.expressions.expression-1">Expression</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;TEntity, TResult&gt;&gt;</dt>
+    <dd><p>The projection applied to the matching entity.</p>
+</dd>
+    <dt><code>query</code> <a class="xref" href="BB84.EntityFrameworkCore.Repositories.Abstractions.Query-1.html">Query</a>&lt;TEntity&gt;</dt>
+    <dd><p>The query describing how to read.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TResult</span></dt>
+    <dd><p>The matching entity, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TResult</code></dt>
+    <dd><p>The type the entity is projected into.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetById__1__1_System_Linq_Expressions_Expression_System_Func__0___0___BB84_EntityFrameworkCore_Repositories_Abstractions_Query__0___remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The identifier acts as an additional condition. Anything the <code class="paramref">query</code>
+already filters by still applies.</p>
+</div>
+
+
+
+
+  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetByIdAsync_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetByIdAsync*" data-overload></a>
 
   <h3 id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetByIdAsync__1_BB84_EntityFrameworkCore_Repositories_Abstractions_Query__0__System_Threading_CancellationToken_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetByIdAsync(`1,BB84.EntityFrameworkCore.Repositories.Abstractions.Query{`0},System.Threading.CancellationToken)">
-  GetByIdAsync(TKey, Query&lt;TEntity&gt;?, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1127.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IReadIdentityRepository.cs/#L50"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">GetByIdAsync(TKey, Query&lt;TEntity&gt;?, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1217.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IReadIdentityRepository.cs/#L50"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Returns the entity with the specified <code class="paramref">id</code>, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>
@@ -267,11 +330,11 @@ already filters by still applies.</p>
 
 
 
-  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetByIdAsync_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetByIdAsync*"></a>
+  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetByIdAsync_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetByIdAsync*" data-overload></a>
 
   <h3 id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetByIdAsync__1__1_System_Linq_Expressions_Expression_System_Func__0___0___BB84_EntityFrameworkCore_Repositories_Abstractions_Query__0__System_Threading_CancellationToken_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetByIdAsync``1(`1,System.Linq.Expressions.Expression{System.Func{`0,``0}},BB84.EntityFrameworkCore.Repositories.Abstractions.Query{`0},System.Threading.CancellationToken)">
-  GetByIdAsync&lt;TResult&gt;(TKey, Expression&lt;Func&lt;TEntity, TResult&gt;&gt;, Query&lt;TEntity&gt;?, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1127.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IReadIdentityRepository.cs/#L57"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">GetByIdAsync&lt;TResult&gt;(TKey, Expression&lt;Func&lt;TEntity, TResult&gt;&gt;, Query&lt;TEntity&gt;?, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1217.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IReadIdentityRepository.cs/#L57"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Returns the entity with the specified <code class="paramref">id</code>, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>
@@ -326,67 +389,11 @@ already filters by still applies.</p>
 
 
 
-  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetById_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetById*"></a>
-
-  <h3 id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetById__1__1_System_Linq_Expressions_Expression_System_Func__0___0___BB84_EntityFrameworkCore_Repositories_Abstractions_Query__0__" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetById``1(`1,System.Linq.Expressions.Expression{System.Func{`0,``0}},BB84.EntityFrameworkCore.Repositories.Abstractions.Query{`0})">
-  GetById&lt;TResult&gt;(TKey, Expression&lt;Func&lt;TEntity, TResult&gt;&gt;, Query&lt;TEntity&gt;?)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1127.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IReadIdentityRepository.cs/#L43"><i class="bi bi-code-slash"></i></a>
-  </h3>
-
-  <div class="markdown level1 summary"><p>Returns the entity with the specified <code class="paramref">id</code>, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>
-when no such entity exists.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">TResult? GetById&lt;TResult&gt;(TKey id, Expression&lt;Func&lt;TEntity, TResult&gt;&gt; selector, Query&lt;TEntity&gt;? query = null)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>id</code> <span class="xref">TKey</span></dt>
-    <dd><p>The primary key of the <code class="typeparamref">TEntity</code>.</p>
-</dd>
-    <dt><code>selector</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.linq.expressions.expression-1">Expression</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;TEntity, TResult&gt;&gt;</dt>
-    <dd><p>The projection applied to the matching entity.</p>
-</dd>
-    <dt><code>query</code> <a class="xref" href="BB84.EntityFrameworkCore.Repositories.Abstractions.Query-1.html">Query</a>&lt;TEntity&gt;</dt>
-    <dd><p>The query describing how to read.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">TResult</span></dt>
-    <dd><p>The matching entity, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TResult</code></dt>
-    <dd><p>The type the entity is projected into.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-  <h4 class="section" id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetById__1__1_System_Linq_Expressions_Expression_System_Func__0___0___BB84_EntityFrameworkCore_Repositories_Abstractions_Query__0___remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>The identifier acts as an additional condition. Anything the <code class="paramref">query</code>
-already filters by still applies.</p>
-</div>
-
-
-
-
-  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetByIds_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetByIds*"></a>
+  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetByIds_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetByIds*" data-overload></a>
 
   <h3 id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetByIds_System_Collections_Generic_IEnumerable__1__BB84_EntityFrameworkCore_Repositories_Abstractions_Query__0__" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetByIds(System.Collections.Generic.IEnumerable{`1},BB84.EntityFrameworkCore.Repositories.Abstractions.Query{`0})">
-  GetByIds(IEnumerable&lt;TKey&gt;, Query&lt;TEntity&gt;?)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1127.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IReadIdentityRepository.cs/#L75"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">GetByIds(IEnumerable&lt;TKey&gt;, Query&lt;TEntity&gt;?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1217.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IReadIdentityRepository.cs/#L75"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Returns the entities matching the specified <code class="paramref">ids</code>.</p>
@@ -430,11 +437,68 @@ still applies.</p>
 
 
 
-  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetByIdsAsync_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetByIdsAsync*"></a>
+  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetByIds_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetByIds*" data-overload></a>
+
+  <h3 id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetByIds__1_System_Collections_Generic_IEnumerable__1__System_Linq_Expressions_Expression_System_Func__0___0___BB84_EntityFrameworkCore_Repositories_Abstractions_Query__0__" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetByIds``1(System.Collections.Generic.IEnumerable{`1},System.Linq.Expressions.Expression{System.Func{`0,``0}},BB84.EntityFrameworkCore.Repositories.Abstractions.Query{`0})">
+    <span dir="auto">GetByIds&lt;TResult&gt;(IEnumerable&lt;TKey&gt;, Expression&lt;Func&lt;TEntity, TResult&gt;&gt;, Query&lt;TEntity&gt;?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1217.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IReadIdentityRepository.cs/#L82"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the entities matching the specified <code class="paramref">ids</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">IReadOnlyList&lt;TResult&gt; GetByIds&lt;TResult&gt;(IEnumerable&lt;TKey&gt; ids, Expression&lt;Func&lt;TEntity, TResult&gt;&gt; selector, Query&lt;TEntity&gt;? query = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ids</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;TKey&gt;</dt>
+    <dd><p>The primary keys of the <code class="typeparamref">TEntity</code>.</p>
+</dd>
+    <dt><code>selector</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.linq.expressions.expression-1">Expression</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;TEntity, TResult&gt;&gt;</dt>
+    <dd><p>The projection applied to each matching entity.</p>
+</dd>
+    <dt><code>query</code> <a class="xref" href="BB84.EntityFrameworkCore.Repositories.Abstractions.Query-1.html">Query</a>&lt;TEntity&gt;</dt>
+    <dd><p>The query describing how to read.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;TResult&gt;</dt>
+    <dd><p>The matching entities.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TResult</code></dt>
+    <dd><p>The type the entities are projected into.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetByIds__1_System_Collections_Generic_IEnumerable__1__System_Linq_Expressions_Expression_System_Func__0___0___BB84_EntityFrameworkCore_Repositories_Abstractions_Query__0___remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The order of the results is not guaranteed to match the order of the identifiers, and an
+identifier without a matching row is simply absent from the result. The identifiers act
+as an additional condition, so anything the <code class="paramref">query</code> already filters by
+still applies.</p>
+</div>
+
+
+
+
+  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetByIdsAsync_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetByIdsAsync*" data-overload></a>
 
   <h3 id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetByIdsAsync_System_Collections_Generic_IEnumerable__1__BB84_EntityFrameworkCore_Repositories_Abstractions_Query__0__System_Threading_CancellationToken_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetByIdsAsync(System.Collections.Generic.IEnumerable{`1},BB84.EntityFrameworkCore.Repositories.Abstractions.Query{`0},System.Threading.CancellationToken)">
-  GetByIdsAsync(IEnumerable&lt;TKey&gt;, Query&lt;TEntity&gt;?, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1127.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IReadIdentityRepository.cs/#L89"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">GetByIdsAsync(IEnumerable&lt;TKey&gt;, Query&lt;TEntity&gt;?, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1217.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IReadIdentityRepository.cs/#L89"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Returns the entities matching the specified <code class="paramref">ids</code>.</p>
@@ -481,11 +545,11 @@ still applies.</p>
 
 
 
-  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetByIdsAsync_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetByIdsAsync*"></a>
+  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetByIdsAsync_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetByIdsAsync*" data-overload></a>
 
   <h3 id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetByIdsAsync__1_System_Collections_Generic_IEnumerable__1__System_Linq_Expressions_Expression_System_Func__0___0___BB84_EntityFrameworkCore_Repositories_Abstractions_Query__0__System_Threading_CancellationToken_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetByIdsAsync``1(System.Collections.Generic.IEnumerable{`1},System.Linq.Expressions.Expression{System.Func{`0,``0}},BB84.EntityFrameworkCore.Repositories.Abstractions.Query{`0},System.Threading.CancellationToken)">
-  GetByIdsAsync&lt;TResult&gt;(IEnumerable&lt;TKey&gt;, Expression&lt;Func&lt;TEntity, TResult&gt;&gt;, Query&lt;TEntity&gt;?, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1127.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IReadIdentityRepository.cs/#L96"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">GetByIdsAsync&lt;TResult&gt;(IEnumerable&lt;TKey&gt;, Expression&lt;Func&lt;TEntity, TResult&gt;&gt;, Query&lt;TEntity&gt;?, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1217.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IReadIdentityRepository.cs/#L96"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Returns the entities matching the specified <code class="paramref">ids</code>.</p>
@@ -541,68 +605,11 @@ still applies.</p>
 
 
 
-  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetByIds_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetByIds*"></a>
-
-  <h3 id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetByIds__1_System_Collections_Generic_IEnumerable__1__System_Linq_Expressions_Expression_System_Func__0___0___BB84_EntityFrameworkCore_Repositories_Abstractions_Query__0__" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IReadIdentityRepository`2.GetByIds``1(System.Collections.Generic.IEnumerable{`1},System.Linq.Expressions.Expression{System.Func{`0,``0}},BB84.EntityFrameworkCore.Repositories.Abstractions.Query{`0})">
-  GetByIds&lt;TResult&gt;(IEnumerable&lt;TKey&gt;, Expression&lt;Func&lt;TEntity, TResult&gt;&gt;, Query&lt;TEntity&gt;?)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1127.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IReadIdentityRepository.cs/#L82"><i class="bi bi-code-slash"></i></a>
-  </h3>
-
-  <div class="markdown level1 summary"><p>Returns the entities matching the specified <code class="paramref">ids</code>.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">IReadOnlyList&lt;TResult&gt; GetByIds&lt;TResult&gt;(IEnumerable&lt;TKey&gt; ids, Expression&lt;Func&lt;TEntity, TResult&gt;&gt; selector, Query&lt;TEntity&gt;? query = null)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>ids</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;TKey&gt;</dt>
-    <dd><p>The primary keys of the <code class="typeparamref">TEntity</code>.</p>
-</dd>
-    <dt><code>selector</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.linq.expressions.expression-1">Expression</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;TEntity, TResult&gt;&gt;</dt>
-    <dd><p>The projection applied to each matching entity.</p>
-</dd>
-    <dt><code>query</code> <a class="xref" href="BB84.EntityFrameworkCore.Repositories.Abstractions.Query-1.html">Query</a>&lt;TEntity&gt;</dt>
-    <dd><p>The query describing how to read.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;TResult&gt;</dt>
-    <dd><p>The matching entities.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TResult</code></dt>
-    <dd><p>The type the entities are projected into.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-  <h4 class="section" id="BB84_EntityFrameworkCore_Repositories_Abstractions_IReadIdentityRepository_2_GetByIds__1_System_Collections_Generic_IEnumerable__1__System_Linq_Expressions_Expression_System_Func__0___0___BB84_EntityFrameworkCore_Repositories_Abstractions_Query__0___remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>The order of the results is not guaranteed to match the order of the identifiers, and an
-identifier without a matching row is simply absent from the result. The identifiers act
-as an additional condition, so anything the <code class="paramref">query</code> already filters by
-still applies.</p>
-</div>
-
-
-
-
 
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1127.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IReadIdentityRepository.cs/#L21" class="edit-link">Edit this page</a>
+          <a href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1217.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IReadIdentityRepository.cs/#L21" class="edit-link">Edit this page</a>
         </div>
 
 

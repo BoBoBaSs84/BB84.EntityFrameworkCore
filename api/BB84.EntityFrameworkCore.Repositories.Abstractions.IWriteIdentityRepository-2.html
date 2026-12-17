@@ -16,17 +16,23 @@
       
       
       
-      <meta name="docfx:docurl" content="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/new/v5.1.1127.0/apiSpec/new?filename=BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2.md&amp;value=---%0Auid%3A%20BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository%602%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="docfx:docurl" content="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/new/v5.1.1217.0/apiSpec/new?filename=BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2.md&amp;value=---%0Auid%3A%20BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository%602%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2" class="text-break">
-Interface IWriteIdentityRepository&lt;TEntity, TKey&gt;  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1127.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IWriteIdentityRepository.cs/#L23"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">Interface IWriteIdentityRepository&lt;TEntity, TKey&gt;</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1217.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IWriteIdentityRepository.cs/#L23"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -172,64 +179,11 @@ for any of them.</p>
 </h2>
 
 
-  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteDelete_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteDelete*"></a>
-
-  <h3 id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteDelete_System_Collections_Generic_IEnumerable__1__" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteDelete(System.Collections.Generic.IEnumerable{`1})">
-  ExecuteDelete(IEnumerable&lt;TKey&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1127.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IWriteIdentityRepository.cs/#L67"><i class="bi bi-code-slash"></i></a>
-  </h3>
-
-  <div class="markdown level1 summary"><p>Deletes all database rows for the <code class="typeparamref">TEntity</code> instances which matches
-the <code class="paramref">ids</code> from the database.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">int ExecuteDelete(IEnumerable&lt;TKey&gt; ids)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>ids</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;TKey&gt;</dt>
-    <dd><p>The primary keys of the <code class="typeparamref">TEntity</code>.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd><p>The total number of rows deleted in the database.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-  <h4 class="section" id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteDelete_System_Collections_Generic_IEnumerable__1___remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>
-This operation executes immediately against the database, rather than being deferred
-until save changes is called. It also does not interact with the EF change tracker in
-any way: entity instances which happen to be tracked when this operation is invoked
-aren't taken into account, and aren't updated to reflect the changes.
-</p>
-<p>
-<b>This deletes permanently, even for soft deletable entity types.</b> Because no save
-operation takes place, save changes interceptors never run, and the soft deletable
-interceptor therefore cannot turn the deletion into a flag update. The rows are gone.
-</p>
-</div>
-
-
-
-
-  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteDelete_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteDelete*"></a>
+  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteDelete_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteDelete*" data-overload></a>
 
   <h3 id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteDelete__1_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteDelete(`1)">
-  ExecuteDelete(TKey)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1127.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IWriteIdentityRepository.cs/#L46"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">ExecuteDelete(TKey)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1217.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IWriteIdentityRepository.cs/#L46"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Deletes the database row for the <code class="typeparamref">TEntity</code> instance which matches
@@ -278,11 +232,11 @@ interceptor therefore cannot turn the deletion into a flag update. The rows are 
 
 
 
-  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteDeleteAsync_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteDeleteAsync*"></a>
+  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteDelete_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteDelete*" data-overload></a>
 
-  <h3 id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteDeleteAsync_System_Collections_Generic_IEnumerable__1__System_Threading_CancellationToken_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteDeleteAsync(System.Collections.Generic.IEnumerable{`1},System.Threading.CancellationToken)">
-  ExecuteDeleteAsync(IEnumerable&lt;TKey&gt;, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1127.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IWriteIdentityRepository.cs/#L75"><i class="bi bi-code-slash"></i></a>
+  <h3 id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteDelete_System_Collections_Generic_IEnumerable__1__" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteDelete(System.Collections.Generic.IEnumerable{`1})">
+    <span dir="auto">ExecuteDelete(IEnumerable&lt;TKey&gt;)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1217.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IWriteIdentityRepository.cs/#L67"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Deletes all database rows for the <code class="typeparamref">TEntity</code> instances which matches
@@ -291,7 +245,7 @@ the <code class="paramref">ids</code> from the database.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">Task&lt;int&gt; ExecuteDeleteAsync(IEnumerable&lt;TKey&gt; ids, CancellationToken cancellationToken = default)</code></pre>
+    <pre><code class="lang-csharp hljs">int ExecuteDelete(IEnumerable&lt;TKey&gt; ids)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -299,14 +253,11 @@ the <code class="paramref">ids</code> from the database.</p>
     <dt><code>ids</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;TKey&gt;</dt>
     <dd><p>The primary keys of the <code class="typeparamref">TEntity</code>.</p>
 </dd>
-    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
-    <dd><p>The cancellation token to cancel the request.</p>
-</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
     <dd><p>The total number of rows deleted in the database.</p>
 </dd>
   </dl>
@@ -317,7 +268,7 @@ the <code class="paramref">ids</code> from the database.</p>
 
 
 
-  <h4 class="section" id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteDeleteAsync_System_Collections_Generic_IEnumerable__1__System_Threading_CancellationToken__remarks">Remarks</h4>
+  <h4 class="section" id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteDelete_System_Collections_Generic_IEnumerable__1___remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>
 This operation executes immediately against the database, rather than being deferred
 until save changes is called. It also does not interact with the EF change tracker in
@@ -334,11 +285,11 @@ interceptor therefore cannot turn the deletion into a flag update. The rows are 
 
 
 
-  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteDeleteAsync_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteDeleteAsync*"></a>
+  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteDeleteAsync_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteDeleteAsync*" data-overload></a>
 
   <h3 id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteDeleteAsync__1_System_Threading_CancellationToken_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteDeleteAsync(`1,System.Threading.CancellationToken)">
-  ExecuteDeleteAsync(TKey, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1127.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IWriteIdentityRepository.cs/#L71"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">ExecuteDeleteAsync(TKey, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1217.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IWriteIdentityRepository.cs/#L71"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Deletes the database row for the <code class="typeparamref">TEntity</code> instance which matches
@@ -390,36 +341,36 @@ interceptor therefore cannot turn the deletion into a flag update. The rows are 
 
 
 
-  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteUpdate_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteUpdate*"></a>
+  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteDeleteAsync_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteDeleteAsync*" data-overload></a>
 
-  <h3 id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteUpdate_System_Collections_Generic_IEnumerable__1__System_Action_Microsoft_EntityFrameworkCore_Query_UpdateSettersBuilder__0___" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteUpdate(System.Collections.Generic.IEnumerable{`1},System.Action{Microsoft.EntityFrameworkCore.Query.UpdateSettersBuilder{`0}})">
-  ExecuteUpdate(IEnumerable&lt;TKey&gt;, Action&lt;UpdateSettersBuilder&lt;TEntity&gt;&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1127.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IWriteIdentityRepository.cs/#L125"><i class="bi bi-code-slash"></i></a>
+  <h3 id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteDeleteAsync_System_Collections_Generic_IEnumerable__1__System_Threading_CancellationToken_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteDeleteAsync(System.Collections.Generic.IEnumerable{`1},System.Threading.CancellationToken)">
+    <span dir="auto">ExecuteDeleteAsync(IEnumerable&lt;TKey&gt;, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1217.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IWriteIdentityRepository.cs/#L75"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Updates the entities identified by the specified identifiers with the provided property changes.</p>
+  <div class="markdown level1 summary"><p>Deletes all database rows for the <code class="typeparamref">TEntity</code> instances which matches
+the <code class="paramref">ids</code> from the database.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">int ExecuteUpdate(IEnumerable&lt;TKey&gt; ids, Action&lt;UpdateSettersBuilder&lt;TEntity&gt;&gt; setPropertyCalls)</code></pre>
+    <pre><code class="lang-csharp hljs">Task&lt;int&gt; ExecuteDeleteAsync(IEnumerable&lt;TKey&gt; ids, CancellationToken cancellationToken = default)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>ids</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;TKey&gt;</dt>
-    <dd><p>The unique identifiers of the entities to update.</p>
+    <dd><p>The primary keys of the <code class="typeparamref">TEntity</code>.</p>
 </dd>
-    <dt><code>setPropertyCalls</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.entityframeworkcore.query.updatesettersbuilder-1">UpdateSettersBuilder</a>&lt;TEntity&gt;&gt;</dt>
-    <dd><p>A lambda expression specifying the properties to update and their new values.</p>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>The cancellation token to cancel the request.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd><p>The number of entities updated. Typically, this will be 1 if the update is successful,
-or 0 if no entity matches the specified <code class="paramref">ids</code>.</p>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd><p>The total number of rows deleted in the database.</p>
 </dd>
   </dl>
 
@@ -429,7 +380,7 @@ or 0 if no entity matches the specified <code class="paramref">ids</code>.</p>
 
 
 
-  <h4 class="section" id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteUpdate_System_Collections_Generic_IEnumerable__1__System_Action_Microsoft_EntityFrameworkCore_Query_UpdateSettersBuilder__0____remarks">Remarks</h4>
+  <h4 class="section" id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteDeleteAsync_System_Collections_Generic_IEnumerable__1__System_Threading_CancellationToken__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>
 This operation executes immediately against the database, rather than being deferred
 until save changes is called. It also does not interact with the EF change tracker in
@@ -437,20 +388,20 @@ any way: entity instances which happen to be tracked when this operation is invo
 aren't taken into account, and aren't updated to reflect the changes.
 </p>
 <p>
-<b>Auditing does not happen for this operation.</b> Because no save operation takes
-place, save changes interceptors never run, so the audit columns are left untouched
-unless <code class="paramref">setPropertyCalls</code> sets them explicitly.
+<b>This deletes permanently, even for soft deletable entity types.</b> Because no save
+operation takes place, save changes interceptors never run, and the soft deletable
+interceptor therefore cannot turn the deletion into a flag update. The rows are gone.
 </p>
 </div>
 
 
 
 
-  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteUpdate_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteUpdate*"></a>
+  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteUpdate_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteUpdate*" data-overload></a>
 
   <h3 id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteUpdate__1_System_Action_Microsoft_EntityFrameworkCore_Query_UpdateSettersBuilder__0___" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteUpdate(`1,System.Action{Microsoft.EntityFrameworkCore.Query.UpdateSettersBuilder{`0}})">
-  ExecuteUpdate(TKey, Action&lt;UpdateSettersBuilder&lt;TEntity&gt;&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1127.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IWriteIdentityRepository.cs/#L99"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">ExecuteUpdate(TKey, Action&lt;UpdateSettersBuilder&lt;TEntity&gt;&gt;)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1217.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IWriteIdentityRepository.cs/#L99"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Updates the entity identified by the specified identifier with the provided property changes.</p>
@@ -502,11 +453,11 @@ unless <code class="paramref">setPropertyCalls</code> sets them explicitly.
 
 
 
-  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteUpdateAsync_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteUpdateAsync*"></a>
+  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteUpdate_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteUpdate*" data-overload></a>
 
-  <h3 id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteUpdateAsync_System_Collections_Generic_IEnumerable__1__System_Action_Microsoft_EntityFrameworkCore_Query_UpdateSettersBuilder__0___System_Threading_CancellationToken_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteUpdateAsync(System.Collections.Generic.IEnumerable{`1},System.Action{Microsoft.EntityFrameworkCore.Query.UpdateSettersBuilder{`0}},System.Threading.CancellationToken)">
-  ExecuteUpdateAsync(IEnumerable&lt;TKey&gt;, Action&lt;UpdateSettersBuilder&lt;TEntity&gt;&gt;, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1127.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IWriteIdentityRepository.cs/#L138"><i class="bi bi-code-slash"></i></a>
+  <h3 id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteUpdate_System_Collections_Generic_IEnumerable__1__System_Action_Microsoft_EntityFrameworkCore_Query_UpdateSettersBuilder__0___" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteUpdate(System.Collections.Generic.IEnumerable{`1},System.Action{Microsoft.EntityFrameworkCore.Query.UpdateSettersBuilder{`0}})">
+    <span dir="auto">ExecuteUpdate(IEnumerable&lt;TKey&gt;, Action&lt;UpdateSettersBuilder&lt;TEntity&gt;&gt;)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1217.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IWriteIdentityRepository.cs/#L125"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Updates the entities identified by the specified identifiers with the provided property changes.</p>
@@ -514,7 +465,7 @@ unless <code class="paramref">setPropertyCalls</code> sets them explicitly.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">Task&lt;int&gt; ExecuteUpdateAsync(IEnumerable&lt;TKey&gt; ids, Action&lt;UpdateSettersBuilder&lt;TEntity&gt;&gt; setPropertyCalls, CancellationToken cancellationToken = default)</code></pre>
+    <pre><code class="lang-csharp hljs">int ExecuteUpdate(IEnumerable&lt;TKey&gt; ids, Action&lt;UpdateSettersBuilder&lt;TEntity&gt;&gt; setPropertyCalls)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -525,14 +476,11 @@ unless <code class="paramref">setPropertyCalls</code> sets them explicitly.
     <dt><code>setPropertyCalls</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.entityframeworkcore.query.updatesettersbuilder-1">UpdateSettersBuilder</a>&lt;TEntity&gt;&gt;</dt>
     <dd><p>A lambda expression specifying the properties to update and their new values.</p>
 </dd>
-    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
-    <dd><p>The cancellation token to cancel the request.</p>
-</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
     <dd><p>The number of entities updated. Typically, this will be 1 if the update is successful,
 or 0 if no entity matches the specified <code class="paramref">ids</code>.</p>
 </dd>
@@ -544,7 +492,7 @@ or 0 if no entity matches the specified <code class="paramref">ids</code>.</p>
 
 
 
-  <h4 class="section" id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteUpdateAsync_System_Collections_Generic_IEnumerable__1__System_Action_Microsoft_EntityFrameworkCore_Query_UpdateSettersBuilder__0___System_Threading_CancellationToken__remarks">Remarks</h4>
+  <h4 class="section" id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteUpdate_System_Collections_Generic_IEnumerable__1__System_Action_Microsoft_EntityFrameworkCore_Query_UpdateSettersBuilder__0____remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>
 This operation executes immediately against the database, rather than being deferred
 until save changes is called. It also does not interact with the EF change tracker in
@@ -561,11 +509,11 @@ unless <code class="paramref">setPropertyCalls</code> sets them explicitly.
 
 
 
-  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteUpdateAsync_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteUpdateAsync*"></a>
+  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteUpdateAsync_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteUpdateAsync*" data-overload></a>
 
   <h3 id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteUpdateAsync__1_System_Action_Microsoft_EntityFrameworkCore_Query_UpdateSettersBuilder__0___System_Threading_CancellationToken_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteUpdateAsync(`1,System.Action{Microsoft.EntityFrameworkCore.Query.UpdateSettersBuilder{`0}},System.Threading.CancellationToken)">
-  ExecuteUpdateAsync(TKey, Action&lt;UpdateSettersBuilder&lt;TEntity&gt;&gt;, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1127.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IWriteIdentityRepository.cs/#L131"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">ExecuteUpdateAsync(TKey, Action&lt;UpdateSettersBuilder&lt;TEntity&gt;&gt;, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1217.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IWriteIdentityRepository.cs/#L131"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Updates the entity identified by the specified identifier with the provided property changes.</p>
@@ -620,11 +568,70 @@ unless <code class="paramref">setPropertyCalls</code> sets them explicitly.
 
 
 
+  <a id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteUpdateAsync_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteUpdateAsync*" data-overload></a>
+
+  <h3 id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteUpdateAsync_System_Collections_Generic_IEnumerable__1__System_Action_Microsoft_EntityFrameworkCore_Query_UpdateSettersBuilder__0___System_Threading_CancellationToken_" data-uid="BB84.EntityFrameworkCore.Repositories.Abstractions.IWriteIdentityRepository`2.ExecuteUpdateAsync(System.Collections.Generic.IEnumerable{`1},System.Action{Microsoft.EntityFrameworkCore.Query.UpdateSettersBuilder{`0}},System.Threading.CancellationToken)">
+    <span dir="auto">ExecuteUpdateAsync(IEnumerable&lt;TKey&gt;, Action&lt;UpdateSettersBuilder&lt;TEntity&gt;&gt;, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1217.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IWriteIdentityRepository.cs/#L138"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Updates the entities identified by the specified identifiers with the provided property changes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;int&gt; ExecuteUpdateAsync(IEnumerable&lt;TKey&gt; ids, Action&lt;UpdateSettersBuilder&lt;TEntity&gt;&gt; setPropertyCalls, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ids</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;TKey&gt;</dt>
+    <dd><p>The unique identifiers of the entities to update.</p>
+</dd>
+    <dt><code>setPropertyCalls</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.entityframeworkcore.query.updatesettersbuilder-1">UpdateSettersBuilder</a>&lt;TEntity&gt;&gt;</dt>
+    <dd><p>A lambda expression specifying the properties to update and their new values.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>The cancellation token to cancel the request.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd><p>The number of entities updated. Typically, this will be 1 if the update is successful,
+or 0 if no entity matches the specified <code class="paramref">ids</code>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BB84_EntityFrameworkCore_Repositories_Abstractions_IWriteIdentityRepository_2_ExecuteUpdateAsync_System_Collections_Generic_IEnumerable__1__System_Action_Microsoft_EntityFrameworkCore_Query_UpdateSettersBuilder__0___System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+This operation executes immediately against the database, rather than being deferred
+until save changes is called. It also does not interact with the EF change tracker in
+any way: entity instances which happen to be tracked when this operation is invoked
+aren't taken into account, and aren't updated to reflect the changes.
+</p>
+<p>
+<b>Auditing does not happen for this operation.</b> Because no save operation takes
+place, save changes interceptors never run, so the audit columns are left untouched
+unless <code class="paramref">setPropertyCalls</code> sets them explicitly.
+</p>
+</div>
+
+
+
+
 
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1127.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IWriteIdentityRepository.cs/#L23" class="edit-link">Edit this page</a>
+          <a href="https://github.com/BoBoBaSs84/BB84.EntityFrameworkCore/blob/v5.1.1217.0/src/BB84.EntityFrameworkCore.Repositories.Abstractions/IWriteIdentityRepository.cs/#L23" class="edit-link">Edit this page</a>
         </div>
 
 
