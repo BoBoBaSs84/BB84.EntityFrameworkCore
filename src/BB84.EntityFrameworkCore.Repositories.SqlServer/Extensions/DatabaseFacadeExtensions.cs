@@ -54,7 +54,7 @@ public static partial class DatabaseFacadeExtensions
 	/// <param name="schema">The schema of the object.</param>
 	/// <param name="name">The name of the object.</param>
 	/// <returns>The token for the specified object.</returns>
-	private static string GetObjectToken(string schema, string name)
+	internal static string GetObjectToken(string schema, string name)
 	{
 		ArgumentException.ThrowIfNullOrWhiteSpace(schema);
 		ArgumentException.ThrowIfNullOrWhiteSpace(name);

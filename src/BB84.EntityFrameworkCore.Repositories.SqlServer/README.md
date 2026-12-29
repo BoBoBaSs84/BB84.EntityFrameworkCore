@@ -212,3 +212,26 @@ await context.Database.ExecuteScalarFunctionAsync<decimal>(..., cancellationToke
 ```
 
 All methods use parameterized SQL for values. The schema and name are written into the command as delimited identifiers, with any `]` inside them doubled the way `QUOTENAME` does it, so they cannot break out of the identifier. Parameter names are written into the command too, so a name that is not a plain T-SQL variable name (letters, digits, `_`, `#`, `@`, `$`; not starting with a digit) is rejected with an `ArgumentException`. The parameter sequence is materialized once on entry, so a lazily generated `IEnumerable<DbParameter>` is safe to pass.
+
+### Table-valued parameters
+
+A user-defined table type (UDTT) is passed as a `SqlParameter` of type `SqlDbType.Structured` through the methods above. `SqlParameterFactory.CreateTableValued` builds one:
+
+```csharp
+// CREATE TYPE [dbo].[IdList] AS TABLE ([Id] INT NOT NULL)
+using DataTable ids = new();
+ids.Columns.Add("Id", typeof(int));
+ids.Rows.Add(1);
+ids.Rows.Add(2);
+
+IReadOnlyList<Order> orders = context.Database.ExecuteProcedure<Order>(
+    schema: "dbo",
+    name: "usp_GetOrders",
+    parameters: [SqlParameterFactory.CreateTableValued("@Ids", "dbo", "IdList", ids)]);
+```
+
+- `TypeName` is required. The factory sets it, together with `SqlDbType.Structured`. A hand-built `SqlParameter` works too, as long as it sets both.
+- A table-valued parameter is input only. SqlClient rejects any other `Direction` when the command executes.
+- The columns of the `DataTable` are matched to the columns of the table type by position, not by name.
+- The table type has to exist in the database. EF Core does not model user-defined table types, so neither migrations nor `EnsureCreated` create it: create it with raw SQL, for example in a migration with `migrationBuilder.Sql(...)`.
+- T-SQL table-valued and scalar functions accept table-valued parameters too, so `ExecuteTableFunction` and `ExecuteScalarFunction` work with them. CLR user-defined functions do not.
