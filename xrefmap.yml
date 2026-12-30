@@ -4163,3 +4163,25 @@ references:
   fullName.vb: BB84.EntityFrameworkCore.Repositories.SqlServer.Extensions.PropertyBuilderExtensions.IsXmlColumn(Of TProperty)(Microsoft.EntityFrameworkCore.Metadata.Builders.PropertyBuilder(Of TProperty))
   nameWithType: PropertyBuilderExtensions.IsXmlColumn<TProperty>(PropertyBuilder<TProperty>)
   nameWithType.vb: PropertyBuilderExtensions.IsXmlColumn(Of TProperty)(PropertyBuilder(Of TProperty))
+- uid: BB84.EntityFrameworkCore.Repositories.SqlServer.Extensions.SqlParameterFactory
+  name: SqlParameterFactory
+  href: api/BB84.EntityFrameworkCore.Repositories.SqlServer.Extensions.SqlParameterFactory.html
+  commentId: T:BB84.EntityFrameworkCore.Repositories.SqlServer.Extensions.SqlParameterFactory
+  fullName: BB84.EntityFrameworkCore.Repositories.SqlServer.Extensions.SqlParameterFactory
+  nameWithType: SqlParameterFactory
+- uid: BB84.EntityFrameworkCore.Repositories.SqlServer.Extensions.SqlParameterFactory.CreateTableValued(System.String,System.String,System.String,System.Data.DataTable)
+  name: CreateTableValued(string, string, string, DataTable)
+  href: api/BB84.EntityFrameworkCore.Repositories.SqlServer.Extensions.SqlParameterFactory.html#BB84_EntityFrameworkCore_Repositories_SqlServer_Extensions_SqlParameterFactory_CreateTableValued_System_String_System_String_System_String_System_Data_DataTable_
+  commentId: M:BB84.EntityFrameworkCore.Repositories.SqlServer.Extensions.SqlParameterFactory.CreateTableValued(System.String,System.String,System.String,System.Data.DataTable)
+  name.vb: CreateTableValued(String, String, String, DataTable)
+  fullName: BB84.EntityFrameworkCore.Repositories.SqlServer.Extensions.SqlParameterFactory.CreateTableValued(string, string, string, System.Data.DataTable)
+  fullName.vb: BB84.EntityFrameworkCore.Repositories.SqlServer.Extensions.SqlParameterFactory.CreateTableValued(String, String, String, System.Data.DataTable)
+  nameWithType: SqlParameterFactory.CreateTableValued(string, string, string, DataTable)
+  nameWithType.vb: SqlParameterFactory.CreateTableValued(String, String, String, DataTable)
+- uid: BB84.EntityFrameworkCore.Repositories.SqlServer.Extensions.SqlParameterFactory.CreateTableValued*
+  name: CreateTableValued
+  href: api/BB84.EntityFrameworkCore.Repositories.SqlServer.Extensions.SqlParameterFactory.html#BB84_EntityFrameworkCore_Repositories_SqlServer_Extensions_SqlParameterFactory_CreateTableValued_
+  commentId: Overload:BB84.EntityFrameworkCore.Repositories.SqlServer.Extensions.SqlParameterFactory.CreateTableValued
+  isSpec: "True"
+  fullName: BB84.EntityFrameworkCore.Repositories.SqlServer.Extensions.SqlParameterFactory.CreateTableValued
+  nameWithType: SqlParameterFactory.CreateTableValued
