@@ -24,6 +24,11 @@ public sealed class DatabaseFacadeExtensionsTests : UnitTestBase
 	private const string BracketProcedureName = "sp_Odd]Name";
 	private const string EscapedBracketProcedureName = "sp_Odd]]Name";
 	private const string CanaryTableName = "InjectionCanary";
+	private const string IdListTypeName = "IdList";
+	private const string GetIdsProcedureName = "sp_GetIds";
+	private const string CountIdsProcedureName = "sp_CountIds";
+	private const string GetIdsFunctionName = "fn_GetIds";
+	private const string CountIdsFunctionName = "fn_CountIds";
 	private readonly CancellationToken _testToken = CancellationToken.None;
 
 	[ClassInitialize]
@@ -80,6 +85,47 @@ public sealed class DatabaseFacadeExtensionsTests : UnitTestBase
       """);
 
 		_ = dbContext.Database.ExecuteSqlRaw($"CREATE TABLE [{Schema}].[{CanaryTableName}] ([Id] INT NOT NULL)");
+
+		_ = dbContext.Database.ExecuteSqlRaw($"CREATE TYPE [{Schema}].[{IdListTypeName}] AS TABLE ([Id] INT NOT NULL)");
+
+		_ = dbContext.Database.ExecuteSqlRaw($"""
+      CREATE PROCEDURE [{Schema}].[{GetIdsProcedureName}]
+        @Ids [{Schema}].[{IdListTypeName}] READONLY
+      AS
+      BEGIN
+        SELECT [Value] = [Id] FROM @Ids;
+      END
+      """);
+
+		// Copies the rows, so the rows-affected count tells how many arrived.
+		_ = dbContext.Database.ExecuteSqlRaw($"""
+      CREATE PROCEDURE [{Schema}].[{CountIdsProcedureName}]
+        @Ids [{Schema}].[{IdListTypeName}] READONLY
+      AS
+      BEGIN
+        DECLARE @Copy TABLE ([Id] INT NOT NULL);
+        INSERT INTO @Copy ([Id]) SELECT [Id] FROM @Ids;
+      END
+      """);
+
+		_ = dbContext.Database.ExecuteSqlRaw($"""
+      CREATE FUNCTION [{Schema}].[{GetIdsFunctionName}](@Ids [{Schema}].[{IdListTypeName}] READONLY)
+      RETURNS TABLE
+      AS
+      RETURN
+      (
+        SELECT [Value] = [Id] FROM @Ids
+      )
+      """);
+
+		_ = dbContext.Database.ExecuteSqlRaw($"""
+      CREATE FUNCTION [{Schema}].[{CountIdsFunctionName}](@Ids [{Schema}].[{IdListTypeName}] READONLY)
+      RETURNS INT
+      AS
+      BEGIN
+        RETURN (SELECT COUNT(*) FROM @Ids);
+      END
+      """);
 	}
 
 	[ClassCleanup]
@@ -93,6 +139,11 @@ public sealed class DatabaseFacadeExtensionsTests : UnitTestBase
 		_ = dbContext.Database.ExecuteSqlRaw($"DROP PROCEDURE IF EXISTS [{Schema}].[{SetValueProcedureName}]");
 		_ = dbContext.Database.ExecuteSqlRaw($"DROP PROCEDURE IF EXISTS [{Schema}].[{EscapedBracketProcedureName}]");
 		_ = dbContext.Database.ExecuteSqlRaw($"DROP TABLE IF EXISTS [{Schema}].[{CanaryTableName}]");
+		_ = dbContext.Database.ExecuteSqlRaw($"DROP PROCEDURE IF EXISTS [{Schema}].[{GetIdsProcedureName}]");
+		_ = dbContext.Database.ExecuteSqlRaw($"DROP PROCEDURE IF EXISTS [{Schema}].[{CountIdsProcedureName}]");
+		_ = dbContext.Database.ExecuteSqlRaw($"DROP FUNCTION IF EXISTS [{Schema}].[{GetIdsFunctionName}]");
+		_ = dbContext.Database.ExecuteSqlRaw($"DROP FUNCTION IF EXISTS [{Schema}].[{CountIdsFunctionName}]");
+		_ = dbContext.Database.ExecuteSqlRaw($"DROP TYPE IF EXISTS [{Schema}].[{IdListTypeName}]");
 	}
 
 	/// <summary>
@@ -257,5 +308,112 @@ public sealed class DatabaseFacadeExtensionsTests : UnitTestBase
 			.ConfigureAwait(false);
 
 		Assert.AreEqual(-1, rowsAffected);
+	}
+
+	/// <summary>
+	/// A hand-built structured parameter reaches the server unchanged, without the factory.
+	/// </summary>
+	[TestMethod]
+	public void ExecuteProcedureWithTableValuedParameterTest()
+	{
+		using DataTable rows = CreateIdRows(3, 1, 2);
+		SqlParameter ids = new("@Ids", SqlDbType.Structured) { TypeName = $"{Schema}.{IdListTypeName}", Value = rows };
+
+		IReadOnlyList<int> result = DbContext.Database
+			.ExecuteProcedure<int>(Schema, GetIdsProcedureName, [ids]);
+
+		int[] expected = [1, 2, 3];
+		CollectionAssert.AreEquivalent(expected, result.ToArray());
+	}
+
+	[TestMethod]
+	public async Task ExecuteProcedureWithTableValuedParameterAsyncTest()
+	{
+		using DataTable rows = CreateIdRows(4, 5);
+		SqlParameter ids = SqlParameterFactory.CreateTableValued("@Ids", Schema, IdListTypeName, rows);
+
+		IReadOnlyList<int> result = await DbContext.Database
+			.ExecuteProcedureAsync<int>(Schema, GetIdsProcedureName, [ids], _testToken)
+			.ConfigureAwait(false);
+
+		int[] expected = [4, 5];
+		CollectionAssert.AreEquivalent(expected, result.ToArray());
+	}
+
+	[TestMethod]
+	public void ExecuteProcedureNonQueryWithTableValuedParameterTest()
+	{
+		using DataTable rows = CreateIdRows(1, 2, 3);
+		SqlParameter ids = SqlParameterFactory.CreateTableValued("@Ids", Schema, IdListTypeName, rows);
+
+		int rowsAffected = DbContext.Database
+			.ExecuteProcedure(Schema, CountIdsProcedureName, [ids]);
+
+		Assert.AreEqual(3, rowsAffected);
+	}
+
+	[TestMethod]
+	public async Task ExecuteProcedureNonQueryWithTableValuedParameterAsyncTest()
+	{
+		using DataTable rows = CreateIdRows(1, 2);
+		SqlParameter ids = SqlParameterFactory.CreateTableValued("@Ids", Schema, IdListTypeName, rows);
+
+		int rowsAffected = await DbContext.Database
+			.ExecuteProcedureAsync(Schema, CountIdsProcedureName, [ids], _testToken)
+			.ConfigureAwait(false);
+
+		Assert.AreEqual(2, rowsAffected);
+	}
+
+	[TestMethod]
+	public void ExecuteProcedureWithEmptyTableValuedParameterTest()
+	{
+		using DataTable rows = CreateIdRows();
+		SqlParameter ids = SqlParameterFactory.CreateTableValued("@Ids", Schema, IdListTypeName, rows);
+
+		IReadOnlyList<int> result = DbContext.Database
+			.ExecuteProcedure<int>(Schema, GetIdsProcedureName, [ids]);
+
+		Assert.IsEmpty(result);
+	}
+
+	/// <summary>
+	/// T-SQL user-defined functions accept table-valued parameters; only CLR functions do not.
+	/// </summary>
+	[TestMethod]
+	public void ExecuteTableFunctionWithTableValuedParameterTest()
+	{
+		using DataTable rows = CreateIdRows(7, 8);
+		SqlParameter ids = SqlParameterFactory.CreateTableValued("@Ids", Schema, IdListTypeName, rows);
+
+		IReadOnlyList<int> result = DbContext.Database
+			.ExecuteTableFunction<int>(Schema, GetIdsFunctionName, [ids]);
+
+		int[] expected = [7, 8];
+		CollectionAssert.AreEquivalent(expected, result.ToArray());
+	}
+
+	/// <inheritdoc cref="ExecuteTableFunctionWithTableValuedParameterTest"/>
+	[TestMethod]
+	public void ExecuteScalarFunctionWithTableValuedParameterTest()
+	{
+		using DataTable rows = CreateIdRows(1, 2, 3, 4);
+		SqlParameter ids = SqlParameterFactory.CreateTableValued("@Ids", Schema, IdListTypeName, rows);
+
+		int result = DbContext.Database
+			.ExecuteScalarFunction<int>(Schema, CountIdsFunctionName, [ids]);
+
+		Assert.AreEqual(4, result);
+	}
+
+	private static DataTable CreateIdRows(params int[] ids)
+	{
+		DataTable table = new() { Locale = System.Globalization.CultureInfo.InvariantCulture };
+		_ = table.Columns.Add("Id", typeof(int));
+
+		foreach (int id in ids)
+			_ = table.Rows.Add(id);
+
+		return table;
 	}
 }
